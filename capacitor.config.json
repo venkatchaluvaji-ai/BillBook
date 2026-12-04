@@ -1,0 +1,8 @@
+{
+  "appId": "in.billbook.app",
+  "appName": "BillBook",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#141210"
+  }
+}
