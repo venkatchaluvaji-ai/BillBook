@@ -31,6 +31,10 @@ After changing `www/index.html`, run `npx cap sync android` again before buildin
 
 The APK above is a debug build for your own phones. For the Play Store you need a signed release build: in Android Studio use **Build → Generate Signed App Bundle / APK**, create a keystore (keep it safe, you need it for every update), and upload the `.aab` file in the Google Play Console ($25 one-time developer fee).
 
+## Login with ID and password
+
+To use the same bills on several phones, follow **SETUP-LOGIN.md** (free Firebase setup, about 10 minutes) and put your two keys in `www/config.js`.
+
 ## Using the app
 
 - **More → Business details** first: name, GSTIN, state (decides CGST+SGST vs IGST), UPI ID, bank details, terms.

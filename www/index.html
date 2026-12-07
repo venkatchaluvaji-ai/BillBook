@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#141210">
 <title>BillBook</title>
+<script src="config.js"></script>
 <style>
 :root{--bg:#e7e4df;--paper:#fff;--ink:#141210;--mute:#6b655e;--line:#d4cfc8;--brick:#c8371e;--ok:#1d7a46;--soft:#f4f2ee;--amber:#8a5c00;--top:env(safe-area-inset-top,0px);--bot:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root{--bg:#171513;--paper:#211e1b;--ink:#f1ede8;--mute:#a59d94;--line:#3a3531;--brick:#ff6a4d;--ok:#5fd08f;--soft:#2a2622;--amber:#f0b44a}}
@@ -139,10 +140,71 @@ table.g1 td{white-space:nowrap}
 .sw label:has(input:checked){outline:3px solid var(--ink);outline-offset:3px}
 .sw label:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
 [hidden]{display:none!important}
+header .cl{font-size:12.5px;font-weight:700;min-height:34px;min-width:0;padding:4px 10px;border-radius:20px;background:#ffffff1f;white-space:nowrap}
+header .cl.bad{background:#ffb4a833;color:#ffd2ca}
+#login{position:fixed;inset:0;z-index:40;overflow:auto;padding:calc(var(--top) + 28px) 18px calc(var(--bot) + 28px);display:flex;flex-direction:column;align-items:center;color:#fff;
+ background:radial-gradient(circle at 12% 8%,#ffffff26 0 90px,transparent 91px),radial-gradient(circle at 92% 22%,#ffffff1a 0 140px,transparent 141px),radial-gradient(circle at 18% 96%,#ffffff14 0 170px,transparent 171px),linear-gradient(160deg,#0369a1 0%,#0891b2 55%,#0e7490 100%)}
+#login .lgtop{text-align:center;margin:2vh 0 20px;position:relative;z-index:1}
+#login .lg,#login .feat,#lgLocal{position:relative;z-index:1}
+#login .lgsym{display:flex;justify-content:center;gap:10px;margin-top:16px;flex-wrap:wrap}
+#login .lgsym div{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11.5px;font-weight:700;opacity:.95;width:66px}
+#login .lgsym i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#ffffff26;border:1.5px solid #ffffff59;box-shadow:inset 0 1px 0 #ffffff40}
+#login .lgsym svg{width:23px;height:23px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#login .lgsym div:nth-child(1) i{background:#facc1540;border-color:#fde68a99}
+#login .lgsym div:nth-child(3) i{background:#34d39940;border-color:#a7f3d099}
+#login .lgsym div:nth-child(4) i{background:#fb923c40;border-color:#fed7aa99}
+#login .lgbg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#login .lgbg span{position:absolute;color:#fff;opacity:.13;font-weight:800;line-height:1;animation:lgfloat 9s ease-in-out infinite}
+#login .lgbg svg{width:1em;height:1em;stroke:#fff;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#login .lgbg .s1{font-size:92px;left:4%;top:12%}
+#login .lgbg .s2{font-size:74px;right:6%;top:6%;animation-delay:-2s}
+#login .lgbg .s3{font-size:70px;right:4%;top:46%;animation-delay:-4s}
+#login .lgbg .s4{font-size:64px;left:3%;top:58%;animation-delay:-6s}
+#login .lgbg .s5{font-size:60px;right:12%;bottom:6%;animation-delay:-3s}
+#login .lgbg .s6{font-size:56px;left:10%;bottom:4%;animation-delay:-5s}
+@keyframes lgfloat{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-14px) rotate(6deg)}}
+@media(prefers-reduced-motion:reduce){#login .lgbg span{animation:none}}
+#login .lglogo{width:96px;height:96px;border-radius:28px;background:#fff;display:grid;place-items:center;margin:0 auto 14px;box-shadow:0 12px 30px #0b3b5a55}
+#login .lglogo svg{width:82px;height:82px}
+#login .lgname{font-size:36px;font-weight:800;letter-spacing:-.03em;line-height:1}
+#login .lgname b{color:#bae6fd;font-weight:800}
+#login .lgtag{opacity:.9;font-size:15px;margin-top:8px}
+#login .lg{width:100%;max-width:410px;background:var(--paper);color:var(--ink);border-radius:24px;padding:22px 20px 18px;box-shadow:0 24px 60px #06304d59}
+#login .lgh{font-size:22px;font-weight:800;margin:0 0 4px;letter-spacing:-.01em}
+#login .lgsub{color:var(--mute);font-size:14px;margin:0 0 16px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--soft);padding:4px;border-radius:14px;margin-bottom:18px}
+.seg button{border:0;background:none;min-height:42px;color:var(--mute);border-radius:10px;font-weight:700}
+.seg button.on{background:linear-gradient(135deg,#0369a1,#0891b2);color:#fff;box-shadow:0 4px 12px #0369a140}
+.ip{position:relative}
+.ip>svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;stroke:var(--mute);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.ip input{padding-left:46px;min-height:52px;border-radius:14px;background:var(--soft);border:1.5px solid transparent;font-size:16px}
+.ip input:focus{background:var(--paper);border-color:#0891b2;outline:none;box-shadow:0 0 0 4px #0891b222}
+.ip .eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;min-height:40px;width:40px;padding:0;color:var(--mute)}
+.ip .eye svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ip.pw input{padding-right:48px}
+#login .f{margin-bottom:14px}
+#login label{font-size:13px}
+#lgGo{width:100%;min-height:54px;border:0;border-radius:14px;font-size:17px;font-weight:800;color:#fff;background:linear-gradient(135deg,#0369a1,#0891b2);box-shadow:0 10px 24px #0369a14d;margin-top:4px}
+#lgGo:disabled{opacity:.75}
+#lgGo:disabled::after{content:"";width:16px;height:16px;border:2.5px solid #ffffff80;border-top-color:#fff;border-radius:50%;margin-left:10px;animation:lgspin .8s linear infinite}
+@keyframes lgspin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#lgGo:disabled::after{animation:none}}
+#lgMsg{min-height:1.4em;margin:10px 0 2px;text-align:center;font-size:14px}
+#lgMsg.err{color:#dc2626;font-weight:600}
+@media(prefers-color-scheme:dark){#lgMsg.err{color:#f87171}#lgForgot{color:#38bdf8}}
+#lgForgot{border:0;background:none;color:#0369a1;font-weight:700;min-height:40px;width:100%;font-size:14px}
+#login .feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;max-width:410px;margin-top:18px}
+#login .feat div{background:#ffffff1f;border:1px solid #ffffff33;border-radius:14px;padding:10px 6px;text-align:center;font-size:12px;font-weight:600;line-height:1.3}
+#login .feat svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block;margin:0 auto 5px}
+#lgLocal{margin-top:16px;border:0;background:none;color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:44px;font-size:14px}
+#lgCfg{background:#fff4e5;color:#8a4b00;border-radius:12px;padding:10px 12px;font-size:13.5px;margin-bottom:14px}
+#lgMerge p{margin:0 0 10px}
+#lgMerge .pri{width:100%;min-height:50px;border-radius:14px;border:0;background:linear-gradient(135deg,#0369a1,#0891b2)}
+#lgMerge .ghost{width:100%;min-height:48px;border-radius:14px}
 </style>
 </head>
 <body>
-<header><button id="back" hidden aria-label="Back">←</button><h1 id="title">New bill</h1></header>
+<header><button id="back" hidden aria-label="Back">←</button><h1 id="title">New bill</h1><button id="cloud" class="cl" hidden type="button" aria-label="Account and sync"></button></header>
 <main id="main"></main>
 <div class="totbar" id="totbar" hidden><div><small id="totSub">Total</small><b id="totAmt">₹0.00</b></div><button class="ghost sm" id="prevBtn" style="color:var(--bg);border-color:#ffffff55;background:none;min-width:0">Preview</button><button class="pri" id="saveBtn">Save</button></div>
 <nav class="tabs" id="tabs">
@@ -179,14 +241,204 @@ const stateOpts=sel=>'<option value="">Select state</option>'+opts(STATES,sel);
 function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2400)}
 
 /* ---------- storage on this phone ---------- */
-const KEY='billbook-v1';
+let KEY='billbook-v1';
 let data=new Map();
-try{const s=localStorage.getItem(KEY);if(s)data=new Map(JSON.parse(s))}catch(e){}
-function persist(){try{localStorage.setItem(KEY,JSON.stringify([...data]))}catch(e){toast('Phone storage is full. Make a backup and delete old bills.')}}
+function loadKey(){data=new Map();try{const s=localStorage.getItem(KEY);if(s)data=new Map(JSON.parse(s))}catch(e){}}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify([...data]))}catch(e){toast('Phone storage is full. Make a backup and delete old bills.')}if(acct)markChanges()}
 const all=k=>[...data.values()].filter(o=>o.kind===k);
 const settings=()=>data.get('settings')||{kind:'settings',prefix:'INV-'};
 function put(id,obj){data.set(id,obj);persist()}
 function del(id){data.delete(id);persist()}
+/* ---------- cloud login + sync (Firebase, plain REST, no library) ---------- */
+const FB=window.BILLBOOK_FIREBASE||{};
+const fbOK=()=>!!(FB.apiKey&&FB.projectId&&!/PASTE/i.test(FB.apiKey+FB.projectId));
+let acct=null,shadow=new Map(),pending=new Set(),lastTs='',syncing=false,syncTimer=null,lastSyncAt=0,syncErr='',needRender=false,lgMode='in';
+const USER_DOMAIN='@billbook-users.app';
+const loginEmail=id=>{id=id.trim().toLowerCase();return id.includes('@')?id:id.replace(/[^a-z0-9._-]/g,'')+USER_DOMAIN};
+const showId=e=>String(e||'').endsWith(USER_DOMAIN)?String(e).slice(0,-USER_DOMAIN.length):String(e||'');
+const hsh=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(36)+'.'+s.length};
+const tsKey=s=>{const m=String(s||'').match(/^(.*?)(?:\.(\d+))?Z$/);return m?m[1]+'.'+(m[2]||'').padEnd(9,'0')+'Z':String(s||'')};
+const SK=()=>'billbook-sync-'+acct.uid;
+function readKey(k){try{const s=localStorage.getItem(k);return s?new Map(JSON.parse(s)):new Map()}catch(e){return new Map()}}
+function saveSync(){if(!acct)return;try{localStorage.setItem(SK(),JSON.stringify({shadow:[...shadow],pending:[...pending],lastTs,lastSyncAt}))}catch(e){}}
+function loadSync(){shadow=new Map();pending=new Set();lastTs='';lastSyncAt=0;try{const j=JSON.parse(localStorage.getItem(SK())||'null');if(j){shadow=new Map(j.shadow||[]);pending=new Set(j.pending||[]);lastTs=j.lastTs||'';lastSyncAt=j.lastSyncAt||0}}catch(e){}}
+function saveAcct(){try{acct?localStorage.setItem('billbook-acct',JSON.stringify({uid:acct.uid,email:acct.email,refresh:acct.refresh})):localStorage.removeItem('billbook-acct')}catch(e){}}
+function markChanges(){
+  for(const [id,v] of data){if(shadow.get(id)!==hsh(JSON.stringify(v)))pending.add(id)}
+  for(const id of shadow.keys())if(!data.has(id))pending.add(id);
+  saveSync();updCloud();if(pending.size)kick(700);
+}
+function authMsg(m=''){
+  if(/EMAIL_EXISTS/.test(m))return 'This ID is already registered. Tap "Log in" instead.';
+  if(/INVALID_LOGIN_CREDENTIALS|INVALID_PASSWORD|EMAIL_NOT_FOUND/.test(m))return 'Wrong ID or password.';
+  if(/WEAK_PASSWORD/.test(m))return 'Password must be at least 6 characters.';
+  if(/INVALID_EMAIL|MISSING_EMAIL/.test(m))return 'That ID is not valid. Use letters and numbers, or an email address.';
+  if(/TOO_MANY_ATTEMPTS/.test(m))return 'Too many tries. Wait a few minutes and try again.';
+  if(/OPERATION_NOT_ALLOWED|PASSWORD_LOGIN_DISABLED/.test(m))return 'ID + password login is not switched on in Firebase (Authentication → Email/Password).';
+  if(/API_KEY|PROJECT|CONFIGURATION_NOT_FOUND/.test(m))return 'Cloud settings in config.js look wrong.';
+  if(/CREDENTIAL_TOO_OLD|REQUIRES_RECENT_LOGIN/.test(m))return 'For safety, log out and log in again, then change the password.';
+  return m&&!/fetch|network/i.test(m)?m:'Could not reach the server. Check your internet.';
+}
+async function authCall(path,body){
+  let r;try{r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:'+path+'?key='+encodeURIComponent(FB.apiKey),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})}catch(e){throw new Error(authMsg())}
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(authMsg(j.error&&j.error.message));return j;
+}
+async function token(){
+  if(acct.token&&Date.now()<acct.exp)return acct.token;
+  let r;try{r=await fetch('https://securetoken.googleapis.com/v1/token?key='+encodeURIComponent(FB.apiKey),{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(acct.refresh)})}catch(e){throw new Error('Offline')}
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok){const m=(j.error&&j.error.message)||'';if(/TOKEN_EXPIRED|USER_DISABLED|USER_NOT_FOUND|INVALID_REFRESH_TOKEN/.test(m)){sessionEnded();throw new Error('Please log in again')}throw new Error(authMsg(m))}
+  acct.token=j.id_token;acct.refresh=j.refresh_token;acct.exp=Date.now()+((+j.expires_in||3600)-120)*1000;saveAcct();return acct.token;
+}
+const DOCS=()=>`https://firestore.googleapis.com/v1/projects/${encodeURIComponent(FB.projectId)}/databases/(default)/documents`;
+const docName=id=>`projects/${FB.projectId}/databases/(default)/documents/users/${acct.uid}/records/${id}`;
+async function fs(path,body){
+  const t=await token();let r;
+  try{r=await fetch(DOCS()+path,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify(body)})}catch(e){throw new Error('Offline')}
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok){if(r.status===401){acct.token=null}if(r.status===403)throw new Error('Cloud database refused the request. Check the Firestore rules (see setup guide).');throw new Error((j.error&&j.error.message)||('Server error '+r.status))}
+  return j;
+}
+async function push(){
+  const ids=[...pending].filter(id=>!id.includes('/'));
+  for(let i=0;i<ids.length;i+=300){
+    const part=ids.slice(i,i+300).map(id=>{const v=data.get(id);const s=v?JSON.stringify(v):'';return{id,s,h:v?hsh(s):null}});
+    await fs(':commit',{writes:part.map(p=>({update:{name:docName(p.id),fields:p.h?{json:{stringValue:p.s},del:{booleanValue:false}}:{json:{stringValue:''},del:{booleanValue:true}}},updateTransforms:[{fieldPath:'ts',setToServerValue:'REQUEST_TIME'}]}))});
+    for(const p of part){
+      if(p.h)shadow.set(p.id,p.h);else shadow.delete(p.id);
+      const cur=data.get(p.id);const curH=cur?hsh(JSON.stringify(cur)):null;
+      if(curH===p.h)pending.delete(p.id);
+    }
+    saveSync();
+  }
+  for(const id of [...pending])if(id.includes('/'))pending.delete(id);
+}
+async function pull(){
+  const since=lastTs?new Date(Date.parse(lastTs)-120000).toISOString():'';
+  let cursor=null,maxTs=lastTs,changed=false;
+  for(;;){
+    const sq={from:[{collectionId:'records'}],orderBy:[{field:{fieldPath:'ts'},direction:'ASCENDING'},{field:{fieldPath:'__name__'},direction:'ASCENDING'}],limit:500};
+    if(since)sq.where={fieldFilter:{field:{fieldPath:'ts'},op:'GREATER_THAN_OR_EQUAL',value:{timestampValue:since}}};
+    if(cursor)sq.startAt={values:[{timestampValue:cursor.ts},{referenceValue:cursor.name}],before:false};
+    const res=await fs(`/users/${acct.uid}:runQuery`,{structuredQuery:sq});
+    const docs=(Array.isArray(res)?res:[]).filter(x=>x.document).map(x=>x.document);
+    for(const d of docs){
+      const id=d.name.split('/').pop();const f=d.fields||{};const ts=f.ts&&f.ts.timestampValue;
+      if(ts&&(!maxTs||tsKey(ts)>tsKey(maxTs)))maxTs=ts;
+      if(pending.has(id))continue;
+      if(f.del&&f.del.booleanValue){if(data.has(id)){data.delete(id);changed=true}shadow.delete(id);continue}
+      const s=f.json&&f.json.stringValue;if(!s)continue;let v;try{v=JSON.parse(s)}catch(e){continue}
+      const h=hsh(s);if(shadow.get(id)!==h||!data.has(id)){data.set(id,v);changed=true}shadow.set(id,h);
+    }
+    if(docs.length<500)break;
+    const last=docs[docs.length-1];cursor={ts:last.fields.ts.timestampValue,name:last.name};
+  }
+  lastTs=maxTs;saveSync();
+  if(changed){persist();const a=document.activeElement;if(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)&&$('main').contains(a))needRender=true;else render()}
+}
+async function syncNow(){
+  if(!acct||syncing||!fbOK())return;syncing=true;updCloud();
+  try{if(pending.size)await push();await pull();lastSyncAt=Date.now();syncErr='';saveSync()}
+  catch(e){syncErr=e.message||'Offline'}
+  finally{syncing=false;updCloud();if(location.hash==='#account')render()}
+}
+function kick(ms){clearTimeout(syncTimer);syncTimer=setTimeout(syncNow,ms)}
+setInterval(()=>{if(acct&&document.visibilityState==='visible')syncNow()},20000);
+document.addEventListener('visibilitychange',()=>{if(acct&&document.visibilityState==='visible')syncNow()});
+window.addEventListener('online',()=>{if(acct)syncNow()});
+$('main').addEventListener('focusout',()=>setTimeout(()=>{const a=document.activeElement;if(needRender&&!(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName))){needRender=false;render()}},300));
+function updCloud(){
+  const e=$('cloud');if(!e)return;
+  if(!acct){e.textContent='';e.hidden=true;return}
+  e.hidden=false;e.textContent=syncing?'☁ Syncing…':syncErr?'⚠ Not synced':pending.size?'☁ '+pending.size+' to upload':'☁ Synced';
+  e.classList.toggle('bad',!!syncErr);
+}
+const timeAgo=t=>{if(!t)return 'never';const s=Math.round((Date.now()-t)/1000);if(s<60)return 'just now';if(s<3600)return Math.round(s/60)+' min ago';const d=new Date(t);return d.toLocaleString('en-IN',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})};
+
+/* login screen */
+document.body.insertAdjacentHTML('beforeend',`<div id="login" hidden>
+  <div class="lgbg" aria-hidden="true"><span class="s1">₹</span><span class="s2">%</span><span class="s3"><svg viewBox="0 0 24 24"><path d="M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z"/><path d="M12 6v13.5"/></svg></span><span class="s4"><svg viewBox="0 0 24 24"><path d="M4 10h13v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d="M17 11.5h1.5a2.5 2.5 0 0 1 0 5H16.5"/><path d="M8 3.5c-1 1.2 1 2 0 3.5M12 3.5c-1 1.2 1 2 0 3.5"/></svg></span><span class="s5">₹</span><span class="s6">%</span></div>
+  <div class="lgtop">
+    <div class="lglogo"><svg aria-label="Lakshmi Devi" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"> <defs> <radialGradient id="lkhalo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff3b0"/><stop offset="0.7" stop-color="#fbbf24"/><stop offset="1" stop-color="#f59e0b"/></radialGradient> <linearGradient id="lkgold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#d97706"/></linearGradient> <linearGradient id="lksaree" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e11d48"/><stop offset="1" stop-color="#9f1239"/></linearGradient> <linearGradient id="lkpetal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbcfe8"/><stop offset="1" stop-color="#ec4899"/></linearGradient> </defs> <circle cx="50" cy="30" r="21" fill="url(#lkhalo)" opacity=".9"/> <path d="M33 44 C26 38 24 31 25 25" stroke="#c4835a" stroke-width="4.5" fill="none" stroke-linecap="round"/> <path d="M67 44 C74 38 76 31 75 25" stroke="#c4835a" stroke-width="4.5" fill="none" stroke-linecap="round"/> <g transform="translate(25 21)"><path d="M0 4 C-5 1 -6 -4 -4 -7 C-2 -4 -1 -2 0 0 C1 -2 2 -4 4 -7 C6 -4 5 1 0 4Z" fill="url(#lkpetal)"/><path d="M0 4 C-2 0 -2 -5 0 -9 C2 -5 2 0 0 4Z" fill="#f472b6"/></g> <g transform="translate(75 21)"><path d="M0 4 C-5 1 -6 -4 -4 -7 C-2 -4 -1 -2 0 0 C1 -2 2 -4 4 -7 C6 -4 5 1 0 4Z" fill="url(#lkpetal)"/><path d="M0 4 C-2 0 -2 -5 0 -9 C2 -5 2 0 0 4Z" fill="#f472b6"/></g> <path d="M50 40 C40 40 34 46 32 56 C30 64 28 70 22 76 L78 76 C72 70 70 64 68 56 C66 46 60 40 50 40Z" fill="url(#lksaree)"/> <path d="M50 41 C46 52 44 62 44 76 L50 76 Z" fill="#be123c" opacity=".6"/> <path d="M22 76 C30 72 40 71 50 71 C60 71 70 72 78 76" stroke="url(#lkgold)" stroke-width="2.6" fill="none"/> <path d="M45 42 Q50 47 55 42" stroke="url(#lkgold)" stroke-width="2.4" fill="none" stroke-linecap="round"/> <path d="M43 44 Q50 52 57 44" stroke="#fde68a" stroke-width="1.8" fill="none"/> <circle cx="50" cy="50" r="1.8" fill="#fde68a"/> <path d="M60 50 C64 52 66 54 66 58" stroke="#c4835a" stroke-width="4.5" fill="none" stroke-linecap="round"/> <path d="M63.5 57 L63.5 52.5 Q66 50.5 68.5 52.5 L68.5 57 Q66 59 63.5 57Z" fill="#c4835a"/> <path d="M40 50 C35 54 33 58 34 62" stroke="#c4835a" stroke-width="4.5" fill="none" stroke-linecap="round"/> <ellipse cx="34" cy="63" rx="3.6" ry="2.6" fill="#c4835a"/> <g fill="url(#lkgold)" stroke="#b45309" stroke-width=".6"><circle cx="31" cy="68" r="2.4"/><circle cx="28" cy="73" r="2.4"/><circle cx="32.5" cy="74.5" r="2.1"/></g> <rect x="47" y="35" width="6" height="7" rx="2" fill="#c4835a"/> <ellipse cx="50" cy="29" rx="8.5" ry="9.5" fill="#d39467"/> <path d="M41.5 28 C41 34 42 38 44 40 L43 30Z M58.5 28 C59 34 58 38 56 40 L57 30Z" fill="#3b1d12"/> <path d="M41 24 L42 15 L45.5 19 L50 9 L54.5 19 L58 15 L59 24 Q50 21 41 24Z" fill="url(#lkgold)" stroke="#b45309" stroke-width=".7"/> <circle cx="50" cy="15" r="1.6" fill="#e11d48"/> <path d="M45.5 28.5 Q47 27.3 48.5 28.5 M51.5 28.5 Q53 27.3 54.5 28.5" stroke="#3b1d12" stroke-width="1" fill="none" stroke-linecap="round"/> <circle cx="50" cy="24.6" r="1.1" fill="#dc2626"/> <path d="M47.8 33.3 Q50 34.8 52.2 33.3" stroke="#9f1239" stroke-width="1" fill="none" stroke-linecap="round"/> <circle cx="41.6" cy="31" r="1.2" fill="#fde68a"/><circle cx="58.4" cy="31" r="1.2" fill="#fde68a"/> <path d="M14 82 C22 74 36 76 50 82 C64 76 78 74 86 82 C78 90 64 92 50 90 C36 92 22 90 14 82Z" fill="url(#lkpetal)"/> <path d="M28 84 C34 74 44 75 50 84 C56 75 66 74 72 84 C64 90 36 90 28 84Z" fill="#f472b6"/> <path d="M40 85 C44 78 48 78 50 85 C52 78 56 78 60 85 C56 89 44 89 40 85Z" fill="#fbcfe8"/> <path d="M22 92 Q50 98 78 92" stroke="#10b981" stroke-width="2.4" fill="none" stroke-linecap="round"/> </svg></div>
+    <div class="lgname">Bill<b>Book</b></div>
+    <div class="lgtag">GST billing for your shop</div>
+    <div class="lgsym">
+      <div><i><svg viewBox="0 0 24 24"><path d="M6 4h12M6 9h12M9 4c3.5 0 5.5 1.8 5.5 4.5S12.5 13 9 13H7l8 8"/></svg></i>Billing</div>
+      <div><i><svg viewBox="0 0 24 24"><path d="M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z"/><path d="M12 6v13.5"/></svg></i>Bill book</div>
+      <div><i><svg viewBox="0 0 24 24"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></i>GST tax</div>
+      <div><i><svg viewBox="0 0 24 24"><path d="M4 10h13v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d="M17 11.5h1.5a2.5 2.5 0 0 1 0 5H16.5"/><path d="M8 3.5c-1 1.2 1 2 0 3.5M12 3.5c-1 1.2 1 2 0 3.5"/></svg></i>Relax</div>
+    </div>
+  </div>
+  <div class="lg">
+  <div id="lgCfg" hidden>Cloud login is not set up yet (see SETUP-LOGIN.md). You can use BillBook on this phone without login for now.</div>
+  <div id="lgForm">
+  <h2 class="lgh" id="lgHead">Welcome back</h2>
+  <p class="lgsub" id="lgSub">Log in to see your bills on this phone.</p>
+  <div class="seg"><button type="button" data-lm="in" class="on">Log in</button><button type="button" data-lm="up">Create new ID</button></div>
+  <div class="f"><label for="lgId">ID (user name or email)</label><div class="ip"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><input id="lgId" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="e.g. srisai"></div></div>
+  <div class="f"><label for="lgPw">Password</label><div class="ip pw"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><input id="lgPw" type="password" autocomplete="current-password" placeholder="At least 6 characters"><button type="button" class="eye" id="lgShow" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+  <div class="f" id="lgPw2Box" hidden><label for="lgPw2">Confirm password</label><div class="ip"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><input id="lgPw2" type="password" autocomplete="new-password" placeholder="Type the password again"></div></div>
+  <button class="pri" id="lgGo" type="button">Log in</button>
+  <p id="lgMsg" class="note" role="status"></p>
+  <button id="lgForgot" type="button">Forgot password?</button>
+  </div>
+  <div id="lgMerge" hidden></div>
+  </div>
+  <div class="feat">
+    <div><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></svg>Same bills on every phone</div>
+    <div><svg viewBox="0 0 24 24"><path d="M7 18a5 5 0 0 1-.6-10A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/><path d="M12 11v5M9.5 13.5 12 11l2.5 2.5"/></svg>Saved safely in the cloud</div>
+    <div><svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.5 7 10 4-1.5 7-5.5 7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Only your ID can see them</div>
+  </div>
+  <button id="lgLocal" type="button">Use without login (this phone only)</button>
+</div>`);
+function showLogin(msg){
+  $('login').hidden=false;$('lgCfg').hidden=fbOK();$('lgForm').hidden=!fbOK();$('lgMerge').hidden=true;$('lgLocal').hidden=false;lgSay(msg,/ended/.test(msg||''));document.querySelector('#login .feat').hidden=false;
+  setLgMode(lgMode);
+}
+function setLgMode(m){lgMode=m;for(const b of document.querySelectorAll('[data-lm]'))b.classList.toggle('on',b.dataset.lm===m);$('lgPw2Box').hidden=m!=='up';$('lgGo').textContent=m==='up'?'Create my ID':'Log in';$('lgHead').textContent=m==='up'?'Create your ID':'Welcome back';$('lgSub').textContent=m==='up'?'Choose an ID and password. Use them on every phone.':'Log in to see your bills on this phone.';$('lgForgot').hidden=m==='up';$('lgPw').autocomplete=m==='up'?'new-password':'current-password'}
+document.querySelectorAll('[data-lm]').forEach(b=>b.onclick=()=>{setLgMode(b.dataset.lm);lgSay('')});
+$('lgShow').onclick=()=>{const on=$('lgPw').type==='password';$('lgPw').type=$('lgPw2').type=on?'text':'password';$('lgShow').setAttribute('aria-pressed',on);$('lgShow').setAttribute('aria-label',on?'Hide password':'Show password');$('lgShow').style.color=on?'#0891b2':''};
+['lgId','lgPw','lgPw2'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter')$('lgGo').click()}));
+const lgSay=(t,err)=>{const m=$('lgMsg');m.textContent=t||'';m.classList.toggle('err',!!err)};
+$('lgLocal').onclick=()=>{try{localStorage.setItem('billbook-mode','local')}catch(e){}$('login').hidden=true;if(acct)return;KEY='billbook-v1';loadKey();render()};
+$('lgForgot').onclick=async()=>{
+  const id=$('lgId').value.trim();if(!id)return $('lgMsg').textContent='Type your ID first.';
+  if(!id.includes('@'))return $('lgMsg').textContent='This ID is a user name without email, so the password can\'t be reset by email. The owner can reset it in the Firebase console → Authentication → Users.';
+  try{await authCall('sendOobCode',{requestType:'PASSWORD_RESET',email:loginEmail(id)});$('lgMsg').textContent='If this ID exists, a password-reset email has been sent to '+id+'.'}catch(e){$('lgMsg').textContent=e.message}
+};
+$('lgGo').onclick=async()=>{
+  const id=$('lgId').value.trim(),pw=$('lgPw').value,msg=$('lgMsg');
+  if(!id||!pw)return lgSay('Enter your ID and password.',1);
+  if(lgMode==='up'){if(pw.length<6)return lgSay('Password must be at least 6 characters.',1);if(pw!==$('lgPw2').value)return lgSay('The two passwords do not match.',1)}
+  $('lgGo').disabled=true;lgSay(lgMode==='up'?'Creating your ID…':'Logging in…');
+  try{const j=await authCall(lgMode==='up'?'signUp':'signInWithPassword',{email:loginEmail(id),password:pw,returnSecureToken:true});await startAccount(j)}
+  catch(e){lgSay(e.message,1)}
+  finally{$('lgGo').disabled=false}
+};
+async function startAccount(j){
+  acct={uid:j.localId,email:j.email,refresh:j.refreshToken,token:j.idToken,exp:Date.now()+((+j.expiresIn||3600)-120)*1000};
+  KEY='billbook-u-'+acct.uid;data=readKey(KEY);loadSync();
+  $('lgMsg').textContent='Loading your bills…';
+  try{await pull()}catch(e){const m=e.message;acct=null;lgSay(m,1);return}
+  saveAcct();try{localStorage.removeItem('billbook-mode')}catch(e){}
+  $('lgPw').value=$('lgPw2').value='';
+  const local=readKey('billbook-v1');const doneKey='billbook-merged-'+acct.uid;let done=false;try{done=!!localStorage.getItem(doneKey)}catch(e){}
+  const finish=()=>{try{localStorage.setItem(doneKey,'1')}catch(e){}persist();$('login').hidden=true;render();syncNow();toast('Logged in as '+showId(acct.email))};
+  const addLocal=()=>{for(const [id,v] of local){if(id==='settings'&&data.has('settings'))continue;if(!data.has(id))data.set(id,v)}};
+  if(!local.size||done)return finish();
+  if(!data.size){addLocal();return finish()}
+  const n=[...local.values()].filter(v=>v.kind==='invoice').length;
+  $('lgForm').hidden=true;$('lgLocal').hidden=true;document.querySelector('#login .feat').hidden=true;const box=$('lgMerge');box.hidden=false;
+  box.innerHTML=`<h2 class="lgh">One more step</h2><p><b>This phone has ${n} bill${n===1?'':'s'} saved without login.</b></p><p class="note">Your ID already has bills in the cloud. Add this phone's bills to your ID as well?</p><button class="pri wide" id="mgAdd" type="button">Add them to my ID</button><button class="ghost wide" id="mgSkip" type="button" style="margin-top:8px">Don't add (keep only my ID's bills)</button>`;
+  $('mgAdd').onclick=()=>{addLocal();finish()};$('mgSkip').onclick=finish;
+}
+function sessionEnded(){const was=acct;acct=null;saveAcct();updCloud();showLogin('Your session ended (the password may have been changed). Please log in again.');if(was)$('lgId').value=showId(was.email)}
+function logout(force){
+  if(pending.size&&!force)return false;
+  const uid=acct.uid;acct=null;saveAcct();
+  try{localStorage.removeItem('billbook-u-'+uid);localStorage.removeItem('billbook-sync-'+uid)}catch(e){}
+  KEY='billbook-v1';loadKey();updCloud();location.hash='bill';render();showLogin('Logged out.');return true;
+}
 
 /* ---------- share a file: native share sheet in the app, download in a browser ---------- */
 async function shareFile(name,content,mime,isBase64){
@@ -579,8 +831,19 @@ products(){
   <div class="acts"><button class="pri" data-act="saveP">Save item</button>${p?`<button class="ghost" data-act="cancelP">Cancel</button><button class="ghost" data-act="delP">${confirmKey==='p'+editP?'Tap again':'Delete'}</button>`:''}</div></div>
   ${ps.map(p=>`<div class="li" data-act="editP" data-id="${esc(p._id)}"><div class="m"><b>${esc(p.name)}</b><span class="note">${money(p.price)} + ${esc(p.gst)}% GST${p.hsn?' · HSN '+esc(p.hsn):''}</span></div><div class="r" style="${p.stock!==''&&+p.stock<=5?'color:var(--brick)':''}">${p.stock===''||p.stock==null?'—':esc(p.stock)+' '+esc(ucode(p.unit))}</div></div>`).join('')||'<div class="empty">No items yet. Add the things you sell so billing is one tap.</div>'}`};
 },
-more(){return{title:'More',html:`<div class="card more" style="padding:0"><a href="#customers">Customers <span>›</span></a><a href="#reports">GSTR-1 report <span>›</span></a><a href="#settings">Business details <span>›</span></a><a href="#backup">Backup & restore <span>›</span></a></div>
-  <p class="note">All bills are stored only on this phone. Make a backup regularly.</p>`}},
+more(){return{title:'More',html:`<div class="card more" style="padding:0"><a href="#account">${acct?'Account · '+esc(showId(acct.email)):'Log in / Create ID'} <span>›</span></a><a href="#customers">Customers <span>›</span></a><a href="#reports">GSTR-1 report <span>›</span></a><a href="#settings">Business details <span>›</span></a><a href="#backup">Backup & restore <span>›</span></a></div>
+  <p class="note">${acct?'Your bills are saved in your cloud account. Log in with the same ID on any phone to see them.':'Bills are stored only on this phone. Log in with an ID to keep them in the cloud and use them on other phones.'}</p>`}},
+account(){
+  if(!acct)return{title:'Account',back:true,html:`<div class="card"><h2>Not logged in</h2><p class="note">Right now your bills are saved only on this phone. Log in, or create an ID, to keep them in the cloud. Then log in with the same ID and password on any other phone to see the same bills.</p><button class="pri wide" data-act="showLogin">Log in / Create ID</button></div>`};
+  return{title:'Account',back:true,html:`<div class="card"><h2>${esc(showId(acct.email))}</h2>
+  <table><tbody><tr><td>Status</td><td class="n ${syncErr?'od':''}">${syncing?'Syncing…':syncErr?esc(syncErr):pending.size?pending.size+' change(s) waiting to upload':'All changes saved to cloud'}</td></tr><tr><td>Last synced</td><td class="n">${timeAgo(lastSyncAt)}</td></tr></tbody></table>
+  <p class="note">Changes upload as you work and other phones' changes arrive every 20 seconds while the app is open. Without internet, BillBook keeps working and uploads later.</p>
+  <button class="pri wide" data-act="syncNow">Sync now</button></div>
+  <div class="card"><h2>Change password</h2><p class="note">Other phones using this ID will need to log in again with the new password.</p>
+  <div class="f"><label for="cpNew">New password</label><input id="cpNew" type="password" autocomplete="new-password"></div><div class="f"><label for="cpNew2">Confirm new password</label><input id="cpNew2" type="password" autocomplete="new-password"></div>
+  <button class="ghost wide" data-act="chgPw">Change password</button></div>
+  <button class="ghost wide" data-act="logout">${confirmKey==='logout'?(pending.size?pending.size+' change(s) not uploaded yet – tap again to log out anyway':'Tap again to log out'):'Log out'}</button>`};
+},
 customers(){
   const inv=all('invoice');const cs=all('customer').sort((a,b)=>a.name.localeCompare(b.name));const c=editC?data.get(editC):null;
   return{title:'Customers',back:true,html:`<div class="card"><h2>${c?'Edit customer':'Add customer'}</h2>
@@ -616,7 +879,7 @@ settings(){
 },
 backup(){
   const n=all('invoice').length;
-  return{title:'Backup & restore',back:true,html:`<div class="card"><h2>Backup</h2><p class="note">Your ${n} invoice${n===1?'':'s'}, items, customers and business details are saved only on this phone. If the phone is lost or the app is uninstalled, they are gone. Share a backup file to Google Drive, email or WhatsApp regularly.</p><button class="pri wide" data-act="backup">Share backup file</button></div>
+  return{title:'Backup & restore',back:true,html:`<div class="card"><h2>Backup</h2><p class="note">Your ${n} invoice${n===1?'':'s'}, items, customers and business details are ${acct?'saved in your cloud account and on this phone. A backup file is an extra copy you keep yourself.':'saved only on this phone. If the phone is lost or the app is uninstalled, they are gone.'} Share a backup file to Google Drive, email or WhatsApp regularly.</p><button class="pri wide" data-act="backup">Share backup file</button></div>
   <div class="card"><h2>Restore</h2><p class="note">Replaces everything in the app with the contents of a backup file.</p><button class="ghost wide" data-act="restore">Choose backup file</button></div>`};
 }
 };
@@ -636,7 +899,7 @@ function outstanding(){
 let reportMonth=today().slice(0,7);
 
 /* ---------- render & routing ---------- */
-const TAB={bill:'bill',invoices:'invoices',view:'invoices',dues:'dues',party:'dues',products:'products',more:'more',customers:'more',reports:'more',settings:'more',backup:'more'};
+const TAB={bill:'bill',invoices:'invoices',view:'invoices',dues:'dues',party:'dues',products:'products',more:'more',customers:'more',reports:'more',settings:'more',backup:'more',account:'more'};
 function route(){const h=location.hash.slice(1)||'bill';const [name,arg]=h.split(/\/(.*)/);return{name:SCREENS[name]?name:'bill',arg}}
 function render(){
   applyAccent();
@@ -655,6 +918,7 @@ function updateTotals(){
   $('totSub').textContent=c.lines.length?`${c.lines.length} item${c.lines.length>1?'s':''} · tax ${money(c.tax)}${c.inter?' IGST':''}`:'Total';
 }
 window.addEventListener('hashchange',()=>{preview=false;confirmKey='';editP=null;editC=null;render();scrollTo(0,0)});
+$('cloud').onclick=()=>{location.hash='account'};
 $('back').onclick=()=>{if(preview){preview=false;render();return}history.length>1?history.back():(location.hash='bill')};
 document.addEventListener('backbutton',()=>$('back').hidden?null:$('back').click());
 
@@ -688,6 +952,11 @@ $('saveBtn').onclick=()=>{
 $('prevBtn').onclick=()=>{preview=true;render();scrollTo(0,0)};
 
 const ACT={
+  showLogin(){showLogin()},
+  syncNow(){syncNow().then(()=>toast(syncErr?'Not synced: '+syncErr:'Synced'))},
+  logout(){if(confirmKey!=='logout'){confirmKey='logout';render();return}confirmKey='';logout(true)},
+  async chgPw(){const a=val('cpNew'),b=val('cpNew2');if(a.length<6)return toast('Password must be at least 6 characters');if(a!==b)return toast('The two passwords do not match');
+    try{const j=await authCall('update',{idToken:await token(),password:a,returnSecureToken:true});acct.token=j.idToken;acct.refresh=j.refreshToken;acct.exp=Date.now()+((+j.expiresIn||3600)-120)*1000;saveAcct();toast('Password changed');render()}catch(e){toast(e.message)}},
   addItem(){draft.items.push(blank());render();$('in'+(draft.items.length-1)).focus()},
   delItem(b){draft.items.splice(+b.dataset.k,1);if(!draft.items.length)draft.items.push(blank());render()},
   paidFull(){const c=calc(draft.items,draftCust().custState);draft.paid=String(c.total);$('bPaid').value=c.total},
@@ -742,7 +1011,12 @@ $('main').addEventListener('change',async e=>{if(e.target.id!=='sWmFile')return;
 async function wmJPEG(){const src=wmSrc();if(!src)return null;try{const im=await loadImg(src);const svg=src.startsWith('data:image/svg');const W0=im.naturalWidth||200,H0=im.naturalHeight||250;const k=svg?640/Math.max(W0,H0):Math.min(1,700/Math.max(W0,H0));
   const cv=document.createElement('canvas');cv.width=Math.round(W0*k);cv.height=Math.round(H0*k);const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);g.drawImage(im,0,0,cv.width,cv.height);
   return{w:cv.width,h:cv.height,bytes:atob(cv.toDataURL('image/jpeg',0.85).split(',')[1]),op:wmOp()}}catch(e){return null}}
-render();
+(function boot(){
+  let a=null,mode='';try{a=JSON.parse(localStorage.getItem('billbook-acct')||'null');mode=localStorage.getItem('billbook-mode')||''}catch(e){}
+  if(a&&a.uid&&fbOK()){acct=a;KEY='billbook-u-'+a.uid;loadKey();loadSync();updCloud();render();syncNow();return}
+  KEY='billbook-v1';loadKey();render();
+  if(mode!=='local')showLogin();
+})();
 }
 </script>
 </body>
