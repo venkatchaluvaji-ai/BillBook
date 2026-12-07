@@ -1,7 +1,5 @@
-// BillBook cloud login settings.
-// Paste the two values from Firebase (Project settings → General → Your apps → Web app → firebaseConfig).
-// See SETUP-LOGIN.md for the step-by-step guide.
+// BillBook cloud login settings (Firebase project billbook-5a7a4)
 window.BILLBOOK_FIREBASE = {
-  apiKey: 'PASTE-API-KEY-HERE',
-  projectId: 'PASTE-PROJECT-ID-HERE'
+  apiKey: 'AIzaSyDvkcoyT-ETTi4D6R0JvCZLYtqNjYajzJo',
+  projectId: 'billbook-5a7a4'
 };
