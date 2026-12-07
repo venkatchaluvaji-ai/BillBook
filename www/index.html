@@ -16,7 +16,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:5;background:var(--ink);color
 header h1{font-size:20px;margin:0;flex:1;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 header button{background:none;border:0;color:inherit;font:inherit;font-size:22px;min-height:40px;min-width:40px;padding:0}
 main{padding:calc(var(--top) + 76px) 16px calc(var(--bot) + 96px);max-width:760px;margin:0 auto}
-nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:5;background:var(--paper);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:var(--bot)}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:5;background:var(--paper);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,1fr);padding-bottom:var(--bot)}
 nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 10px;color:var(--mute);text-decoration:none;font-size:12px;font-weight:600}
 nav.tabs a svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav.tabs a.on{color:var(--brick)}
@@ -140,6 +140,37 @@ table.g1 td{white-space:nowrap}
 .sw label:has(input:checked){outline:3px solid var(--ink);outline-offset:3px}
 .sw label:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
 [hidden]{display:none!important}
+.hm-hero{margin:-26px -16px 16px;padding:26px 16px 22px;color:#fff;background:linear-gradient(135deg,var(--brick),color-mix(in srgb,var(--brick) 55%,#0e7490));border-radius:0 0 26px 26px;position:relative;overflow:hidden}
+.hm-hero::after{content:"₹";position:absolute;right:-6px;top:-28px;font-size:150px;font-weight:800;opacity:.08;line-height:1}
+.hm-top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.hm-lk{width:52px;height:52px;border-radius:16px;background:#fff;display:grid;place-items:center;flex:none;box-shadow:0 6px 16px #0003}
+.hm-lk svg{width:44px;height:44px}
+.hm-hi{font-size:13px;opacity:.9}
+.hm-biz{font-size:20px;font-weight:800;line-height:1.15}
+.hm-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;position:relative;z-index:1}
+.hm-stats div{background:#ffffff26;border:1px solid #ffffff38;border-radius:14px;padding:9px 10px}
+.hm-stats span{display:block;font-size:11.5px;opacity:.9}
+.hm-stats b{display:block;font-size:15.5px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.hm-tile{display:flex;flex-direction:column;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:14px;color:inherit;text-decoration:none;min-height:118px;box-shadow:0 2px 6px #0000000d;transition:transform .12s}
+.hm-tile:active{transform:scale(.97)}
+.hm-tile.big{grid-column:1/-1;flex-direction:row;align-items:center;min-height:0;background:linear-gradient(135deg,var(--brick),color-mix(in srgb,var(--brick) 60%,#0891b2));color:#fff;border:0;box-shadow:0 10px 22px color-mix(in srgb,var(--brick) 35%,transparent)}
+.hm-ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none}
+.hm-ic svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.hm-tile.big .hm-ic{background:#ffffff2e;color:#fff;width:54px;height:54px}
+.hm-tile.big .hm-ic svg{width:30px;height:30px}
+.hm-t{font-size:17px;font-weight:800}
+.hm-s{font-size:12.5px;color:var(--mute);margin-top:2px}
+.hm-tile.big .hm-s{color:#fff;opacity:.9}
+.hm-tile.big .hm-go{margin-left:auto;font-size:26px;opacity:.9}
+.c-blue{background:#dbeafe;color:#1d4ed8}.c-amber{background:#fef3c7;color:#b45309}.c-green{background:#d1fae5;color:#047857}.c-violet{background:#ede9fe;color:#6d28d9}
+@media(prefers-color-scheme:dark){.c-blue{background:#1e3a8a66;color:#93c5fd}.c-amber{background:#78350f66;color:#fcd34d}.c-green{background:#064e3b66;color:#6ee7b7}.c-violet{background:#4c1d9566;color:#c4b5fd}}
+.hm-low{color:#dc2626;font-weight:700}
+@media(prefers-color-scheme:dark){.hm-low{color:#f87171}}
+.hm-sec{display:flex;justify-content:space-between;align-items:baseline;margin:4px 2px 8px}
+.hm-sec h2{margin:0;font-size:17px}
+.hm-sec a{font-size:14px;font-weight:700;color:var(--brick);text-decoration:none}
+
 header .cl{font-size:12.5px;font-weight:700;min-height:34px;min-width:0;padding:4px 10px;border-radius:20px;background:#ffffff1f;white-space:nowrap}
 header .cl.bad{background:#ffb4a833;color:#ffd2ca}
 #login{position:fixed;inset:0;z-index:40;overflow:auto;padding:calc(var(--top) + 28px) 18px calc(var(--bot) + 28px);display:flex;flex-direction:column;align-items:center;color:#fff;
@@ -208,6 +239,7 @@ header .cl.bad{background:#ffb4a833;color:#ffd2ca}
 <main id="main"></main>
 <div class="totbar" id="totbar" hidden><div><small id="totSub">Total</small><b id="totAmt">₹0.00</b></div><button class="ghost sm" id="prevBtn" style="color:var(--bg);border-color:#ffffff55;background:none;min-width:0">Preview</button><button class="pri" id="saveBtn">Save</button></div>
 <nav class="tabs" id="tabs">
+  <a href="#home" data-t="home"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></svg>Home</a>
   <a href="#bill" data-t="bill"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New bill</a>
   <a href="#invoices" data-t="invoices"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Invoices</a>
   <a href="#dues" data-t="dues"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Dues</a>
@@ -437,7 +469,7 @@ function logout(force){
   if(pending.size&&!force)return false;
   const uid=acct.uid;acct=null;saveAcct();
   try{localStorage.removeItem('billbook-u-'+uid);localStorage.removeItem('billbook-sync-'+uid)}catch(e){}
-  KEY='billbook-v1';loadKey();updCloud();location.hash='bill';render();showLogin('Logged out.');return true;
+  KEY='billbook-v1';loadKey();updCloud();location.hash='home';render();showLogin('Logged out.');return true;
 }
 
 /* ---------- share a file: native share sheet in the app, download in a browser ---------- */
@@ -755,6 +787,34 @@ function draftCust(){
 const draftInv=()=>({...draftCust(),date:draft.date,due:draft.due,notes:draft.notes,no:(draft.no||'').trim()||nextNo(),payments:+draft.paid?[{amt:+draft.paid}]:[]});
 
 const SCREENS={
+home(){
+  const inv=all('invoice');const t=today(),m=t.slice(0,7);const s=settings();
+  const sum=f=>inv.filter(f).reduce((a,i)=>a+i.total,0);
+  const due=r2(inv.reduce((a,i)=>a+Math.max(0,balOf(i)),0));
+  const ps=all('product');const low=ps.filter(p=>p.stock!==''&&p.stock!=null&&+p.stock<=5).length;
+  const monthN=inv.filter(i=>i.date.startsWith(m)).length;
+  const lk=(document.querySelector('.lglogo svg')||{outerHTML:''}).outerHTML.replace(/lk(halo|gold|saree|petal)/g,'hm$1');
+  const hr=new Date().getHours();const hi=hr<12?'Good morning':hr<17?'Good afternoon':'Good evening';
+  const recent=[...inv].sort((a,b)=>b.created-a.created).slice(0,3);
+  const ic={
+    bill:'<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M12 11v6M9 14h6"/></svg>',
+    inv:'<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>',
+    dues:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    items:'<svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg>',
+    more:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg>'};
+  return{title:'BillBook',html:`<div class="hm-hero">
+    <div class="hm-top"><div class="hm-lk">${lk}</div><div><div class="hm-hi">${hi}</div><div class="hm-biz">${esc(s.name||'Your business')}</div></div></div>
+    <div class="hm-stats"><div><span>Today</span><b>${money(sum(i=>i.date===t))}</b></div><div><span>This month</span><b>${money(sum(i=>i.date.startsWith(m)))}</b></div><div><span>To collect</span><b>${money(due)}</b></div></div>
+  </div>
+  <div class="hm-grid">
+    <a class="hm-tile big" href="#bill"><div class="hm-ic">${ic.bill}</div><div><div class="hm-t">New bill</div><div class="hm-s">Make a GST invoice</div></div><span class="hm-go">›</span></a>
+    <a class="hm-tile" href="#invoices"><div class="hm-ic c-blue">${ic.inv}</div><div><div class="hm-t">Invoices</div><div class="hm-s">${monthN} this month</div></div></a>
+    <a class="hm-tile" href="#dues"><div class="hm-ic c-amber">${ic.dues}</div><div><div class="hm-t">Dues</div><div class="hm-s">${due>0?money(due)+' pending':'All collected'}</div></div></a>
+    <a class="hm-tile" href="#products"><div class="hm-ic c-green">${ic.items}</div><div><div class="hm-t">Items</div><div class="hm-s">${ps.length} item${ps.length===1?'':'s'}${low?` · <span class="hm-low">${low} low stock</span>`:''}</div></div></a>
+    <a class="hm-tile" href="#more"><div class="hm-ic c-violet">${ic.more}</div><div><div class="hm-t">More</div><div class="hm-s">Customers, GSTR-1, settings</div></div></a>
+  </div>
+  ${recent.length?`<div class="hm-sec"><h2>Recent bills</h2><a href="#invoices">See all</a></div>${recent.map(i=>`<a class="li" href="#view/${esc(i._id)}"><div class="m"><b>${esc(i.custName)}</b><span class="note">${esc(i.no)} · ${dshow(i.date)}</span></div><div class="r">${money(i.total)}<br>${tag(i)}</div></a>`).join('')}`:''}`};
+},
 bill(){
   if(preview){const inv=draftInv();return{title:'Preview',back:true,html:sheet(inv,calc(draft.items,inv.custState))+`<button class="ghost wide" data-act="unpreview">Back to editing</button>`}}
   const cs=all('customer').sort((a,b)=>a.name.localeCompare(b.name));
@@ -831,7 +891,7 @@ products(){
   <div class="acts"><button class="pri" data-act="saveP">Save item</button>${p?`<button class="ghost" data-act="cancelP">Cancel</button><button class="ghost" data-act="delP">${confirmKey==='p'+editP?'Tap again':'Delete'}</button>`:''}</div></div>
   ${ps.map(p=>`<div class="li" data-act="editP" data-id="${esc(p._id)}"><div class="m"><b>${esc(p.name)}</b><span class="note">${money(p.price)} + ${esc(p.gst)}% GST${p.hsn?' · HSN '+esc(p.hsn):''}</span></div><div class="r" style="${p.stock!==''&&+p.stock<=5?'color:var(--brick)':''}">${p.stock===''||p.stock==null?'—':esc(p.stock)+' '+esc(ucode(p.unit))}</div></div>`).join('')||'<div class="empty">No items yet. Add the things you sell so billing is one tap.</div>'}`};
 },
-more(){return{title:'More',html:`<div class="card more" style="padding:0"><a href="#account">${acct?'Account · '+esc(showId(acct.email)):'Log in / Create ID'} <span>›</span></a><a href="#customers">Customers <span>›</span></a><a href="#reports">GSTR-1 report <span>›</span></a><a href="#settings">Business details <span>›</span></a><a href="#backup">Backup & restore <span>›</span></a></div>
+more(){return{title:'More',html:`<div class="card more" style="padding:0"><a href="#account">${acct?'Account · '+esc(showId(acct.email)):'Log in / Create ID'} <span>›</span></a><a href="#products">Items & stock <span>›</span></a><a href="#customers">Customers <span>›</span></a><a href="#reports">GSTR-1 report <span>›</span></a><a href="#settings">Business details <span>›</span></a><a href="#backup">Backup & restore <span>›</span></a></div>
   <p class="note">${acct?'Your bills are saved in your cloud account. Log in with the same ID on any phone to see them.':'Bills are stored only on this phone. Log in with an ID to keep them in the cloud and use them on other phones.'}</p>`}},
 account(){
   if(!acct)return{title:'Account',back:true,html:`<div class="card"><h2>Not logged in</h2><p class="note">Right now your bills are saved only on this phone. Log in, or create an ID, to keep them in the cloud. Then log in with the same ID and password on any other phone to see the same bills.</p><button class="pri wide" data-act="showLogin">Log in / Create ID</button></div>`};
@@ -899,8 +959,8 @@ function outstanding(){
 let reportMonth=today().slice(0,7);
 
 /* ---------- render & routing ---------- */
-const TAB={bill:'bill',invoices:'invoices',view:'invoices',dues:'dues',party:'dues',products:'products',more:'more',customers:'more',reports:'more',settings:'more',backup:'more',account:'more'};
-function route(){const h=location.hash.slice(1)||'bill';const [name,arg]=h.split(/\/(.*)/);return{name:SCREENS[name]?name:'bill',arg}}
+const TAB={home:'home',bill:'bill',invoices:'invoices',view:'invoices',dues:'dues',party:'dues',products:'products',more:'more',customers:'more',reports:'more',settings:'more',backup:'more',account:'more'};
+function route(){const h=location.hash.slice(1)||'home';const [name,arg]=h.split(/\/(.*)/);return{name:SCREENS[name]?name:'home',arg}}
 function render(){
   applyAccent();
   const {name,arg}=route();const scr=SCREENS[name](arg);
@@ -919,7 +979,7 @@ function updateTotals(){
 }
 window.addEventListener('hashchange',()=>{preview=false;confirmKey='';editP=null;editC=null;render();scrollTo(0,0)});
 $('cloud').onclick=()=>{location.hash='account'};
-$('back').onclick=()=>{if(preview){preview=false;render();return}history.length>1?history.back():(location.hash='bill')};
+$('back').onclick=()=>{if(preview){preview=false;render();return}history.length>1?history.back():(location.hash='home')};
 document.addEventListener('backbutton',()=>$('back').hidden?null:$('back').click());
 
 /* inputs on the bill screen */
